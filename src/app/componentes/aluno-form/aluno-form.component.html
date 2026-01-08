@@ -1,0 +1,55 @@
+<h1>{{ btnTitulo }}</h1>
+
+<form [formGroup]="alunoForm" (ngSubmit)="submit()" #formDit="ngForm">
+  <input type="hidden" formControlName="Id" />
+  <div class="input_box">
+    <label for="nome">Nome:</label>
+    <input
+      type="text"
+      formControlName="Nome"
+      placeholder="Insira o nome!"
+      required
+    />
+  </div>
+
+  <div class="input_box">
+    <label for="idade">Idade:</label>
+    <input
+      type="number"
+      formControlName="Idade"
+      placeholder="Insira a idade!"
+      required
+    />
+  </div>
+
+  <div class="input_box">
+    <label for="curso">Curso:</label>
+    <select id="curso" formControlName="Curso">
+      <option value="">Selecione</option>
+      <option value="DS">DS</option>
+      <option value="Administração">Administração</option>
+      <option value="Mecatrônica">Mecatrônica</option>
+      <option value="Eletrônica">Eletrônica</option>
+    </select>
+  </div>
+
+  <div class="input_box">
+    <label for="turno">Turno:</label>
+    <select id="turno" formControlName="Turno">
+      <option value="">Selecione</option>
+      <option value="Manhã">Manhã</option>
+      <option value="Tarde">Tarde</option>
+      <option value="Noite">Noite</option>
+    </select>
+  </div>
+
+  <div class="input_box">
+    <label for="ativo">Ativo:</label>
+    <input type="checkbox" formControlName="Ativo" />
+  </div>
+
+  <div class="btn_box">
+    <button type="submit" [disabled]="alunoForm.invalid">{{ btnAcao }}</button>
+    <button routerLink="">Voltar</button>
+  </div>
+</form>

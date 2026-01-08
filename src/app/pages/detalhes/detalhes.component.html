@@ -1,0 +1,55 @@
+<h1>Detalhes do Aluno</h1>
+
+<div *ngIf="aluno">
+  <form>
+    <div class="input_box">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" value="{{ aluno.nome }}" disabled />
+    </div>
+
+    <div class="input_box">
+      <label for="idade">Idade:</label>
+      <input type="text" id="idade" value="{{ aluno.idade }}" disabled />
+    </div>
+
+    <div class="input_box">
+      <label for="curso">Curso:</label>
+      <input type="text" id="curso" value="{{ aluno.curso }}" disabled />
+    </div>
+
+    <div class="input_box">
+      <label for="turno">Turno:</label>
+      <input type="text" id="turno" value="{{ aluno.turno }}" disabled />
+    </div>
+
+    <div class="input_box">
+      <label for="situacao">Situação:</label>
+      <input type="text" id="situacao" value="{{ aluno.ativo == true ? 'Ativo' : 'Inativo' }}" disabled />
+    </div>
+
+    <div class="input_box">
+      <label for="CriadoEm">Criado Em:</label>
+      <input
+        type="text"
+        id="CriadoEm"
+        value="{{ aluno.criadoEm }}"
+        disabled
+      />
+    </div>
+
+    <div class="input_box">
+      <label for="AtualizadoEm">Atualizado Em:</label>
+      <input
+        type="text"
+        id="AtualizadoEm"
+        value="{{ aluno.atualizadoEm }}"
+        disabled
+      />
+    </div>
+
+    <div class="btn_box">
+      <button (click)="inativarAluno()">Inativar Aluno</button>
+      <button routerLink="">Voltar</button>
+    </div>
+  </form>
+</div>

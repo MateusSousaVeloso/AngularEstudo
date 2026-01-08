@@ -1,0 +1,41 @@
+<div>
+  <button routerLink="/cadastro">Cadastrar novo aluno</button>
+  <div>
+    <label>Procurar</label>
+    <input type="text" placeholder="Qual registro está buscando?" (input)="search($event)"/>
+  </div>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Idade</th>
+      <th>Curso</th>
+      <th>Turno</th>
+    </tr>
+  </thead>
+  <tbody *ngFor="let aluno of alunos">
+    <tr>
+      <td>
+        <div *ngIf="aluno.ativo == false; else inativo" class="status-inactive"></div>
+        <ng-template #inativo>
+          <div class="status-active"></div>
+        </ng-template>
+      </td>
+      <td>{{ aluno.nome }}</td>
+      <td>{{ aluno.idade }}</td>
+      <td>{{ aluno.curso }}</td>
+      <td>{{ aluno.turno }}</td>
+      <td>
+        <button routerLink="/editar/{{ aluno.id }}">Editar</button>
+        <button routerLink="/detalhes/{{ aluno.id }}">Detalhes</button>
+      </td>
+      <td>
+        <button >Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
