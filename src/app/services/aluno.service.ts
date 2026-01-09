@@ -29,6 +29,10 @@ export class AlunoService {
     return this.http.put<Response<Aluno[]>>(`${this.ApiUrl}`, aluno);
   }
 
+  deleteAluno(id: number): Observable<Response<Aluno[]>>{
+    return this.http.delete<Response<Aluno[]>>(`${this.ApiUrl}?id=${id}`);
+  }
+
   inativarAluno(id: number): Observable<Response<Aluno[]>>{
     return this.http.put<Response<Aluno[]>>(`${this.ApiUrl}/inativaAluno?id=${id}`, id);
   }

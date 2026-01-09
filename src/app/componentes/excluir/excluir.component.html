@@ -1,0 +1,16 @@
+<mat-card>
+  <div *ngIf="aluno">
+    <h1 style="text-align: center">Deseja confirmar a exclusão?</h1>
+    <div>
+      <p style="font-style: bold; text-align: center;">Aluno: {{ aluno.nome }}</p>
+    </div>
+
+    <div style="display: flex; justify-content: space-around; margin-top: 2rem">
+      <button mat-raised-button color="warn" (click)="deletarAluno()">
+        Confirmar Exclusão
+      </button>
+      <button mat-raised-button (click)="cancelar()">Voltar</button>
+    </div>
+  </div>
+</mat-card>
+

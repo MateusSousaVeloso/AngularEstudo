@@ -11,6 +11,14 @@ import { AlunoFormComponent } from './componentes/aluno-form/aluno-form.componen
 import { EditarComponent } from './pages/editar/editar.component';
 import { DetalhesComponent } from './pages/detalhes/detalhes.component';
 
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ExcluirComponent } from './componentes/excluir/excluir.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -18,15 +26,22 @@ import { DetalhesComponent } from './pages/detalhes/detalhes.component';
     CadastroComponent,
     AlunoFormComponent,
     EditarComponent,
-    DetalhesComponent
+    DetalhesComponent,
+    ExcluirComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatInputModule,
+    MatSelectModule,
+    MatTableModule,
+    MatDialogModule
   ],
-  providers: [provideHttpClient() ],
-  bootstrap: [AppComponent]
+  providers: [provideHttpClient()],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

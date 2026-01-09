@@ -24,7 +24,6 @@ export class EditarComponent implements OnInit {
     if (id) {
       this.alunoService.getAluno(id).subscribe((data) => {
         this.aluno = data.dados;
-        console.log(this.aluno);
       });
     }
   }

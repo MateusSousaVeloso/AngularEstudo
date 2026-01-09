@@ -1,55 +1,71 @@
-<h1>{{ btnTitulo }}</h1>
+<div class="container">
+  <mat-card>
+    <h1>{{ btnTitulo }}</h1>
 
-<form [formGroup]="alunoForm" (ngSubmit)="submit()" #formDit="ngForm">
-  <input type="hidden" formControlName="Id" />
-  <div class="input_box">
-    <label for="nome">Nome:</label>
-    <input
-      type="text"
-      formControlName="Nome"
-      placeholder="Insira o nome!"
-      required
-    />
-  </div>
+    <form [formGroup]="alunoForm" (ngSubmit)="submit()" #formDit="ngForm">
+      <input type="hidden" formControlName="Id" />
+      <div class="input_box">
+        <mat-form-field class="full-width">
+          <mat-label>Nome:</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="Nome"
+            placeholder="Insira o nome!"
+            required
+          />
+        </mat-form-field>
+      </div>
 
-  <div class="input_box">
-    <label for="idade">Idade:</label>
-    <input
-      type="number"
-      formControlName="Idade"
-      placeholder="Insira a idade!"
-      required
-    />
-  </div>
+      <div class="input_box">
+        <mat-form-field>
+          <mat-label>Idade:</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="Idade"
+            placeholder="Insira a idade!"
+            required
+          />
+        </mat-form-field>
+      </div>
 
-  <div class="input_box">
-    <label for="curso">Curso:</label>
-    <select id="curso" formControlName="Curso">
-      <option value="">Selecione</option>
-      <option value="DS">DS</option>
-      <option value="Administração">Administração</option>
-      <option value="Mecatrônica">Mecatrônica</option>
-      <option value="Eletrônica">Eletrônica</option>
-    </select>
-  </div>
+      <div class="input_box">
+        <mat-form-field>
+          <mat-label>Curso:</mat-label>
+          <mat-select id="curso" formControlName="Curso">
+            <mat-option value="">Selecione</mat-option>
+            <mat-option value="DS">DS</mat-option>
+            <mat-option value="Administração">Administração</mat-option>
+            <mat-option value="Mecatrônica">Mecatrônica</mat-option>
+            <mat-option value="Eletrônica">Eletrônica</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-  <div class="input_box">
-    <label for="turno">Turno:</label>
-    <select id="turno" formControlName="Turno">
-      <option value="">Selecione</option>
-      <option value="Manhã">Manhã</option>
-      <option value="Tarde">Tarde</option>
-      <option value="Noite">Noite</option>
-    </select>
-  </div>
+      <div class="input_box">
+        <mat-form-field>
+          <mat-label>Turno:</mat-label>
+          <mat-select id="turno" formControlName="Turno">
+            <mat-option value="">Selecione</mat-option>
+            <mat-option value="Manhã">Manhã</mat-option>
+            <mat-option value="Tarde">Tarde</mat-option>
+            <mat-option value="Noite">Noite</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-  <div class="input_box">
-    <label for="ativo">Ativo:</label>
-    <input type="checkbox" formControlName="Ativo" />
-  </div>
-
-  <div class="btn_box">
-    <button type="submit" [disabled]="alunoForm.invalid">{{ btnAcao }}</button>
-    <button routerLink="">Voltar</button>
-  </div>
-</form>
+      <div class="btn_box">
+        <button
+          type="submit"
+          [disabled]="alunoForm.invalid"
+          mat-raised-button
+          color="accent"
+        >
+          {{ btnAcao }}
+        </button>
+        <button routerLink="" mat-raised-button>Voltar</button>
+      </div>
+    </form>
+  </mat-card>
+</div>

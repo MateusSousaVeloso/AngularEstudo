@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AlunoService } from '../../services/aluno.service';
 import { Aluno } from '../../models/Aluno';
+import { MatDialog } from '@angular/material/dialog';
+import { ExcluirComponent } from '../../componentes/excluir/excluir.component';
 
 @Component({
   selector: 'app-home',
@@ -12,7 +14,9 @@ export class HomeComponent implements OnInit {
   alunos: Aluno[] = [];
   alunosGeral: Aluno[] = [];
 
-  constructor(private alunoService: AlunoService) {}
+  colunas = ['ativo', 'nome', 'idade', 'curso', 'turno', 'acoes', 'excluir'];
+
+  constructor(private alunoService: AlunoService, public dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.alunoService.getAlunos().subscribe((data) => {
@@ -32,9 +36,16 @@ export class HomeComponent implements OnInit {
   search(event: Event) {
     const target = event.target as HTMLInputElement;
     const value = target.value.toLowerCase();
-    console.log(value)
     this.alunos = this.alunosGeral.filter((aluno) =>
       aluno.nome.toLowerCase().includes(value)
     );
+  }
+
+  OpenDialog(id: number){
+    this.dialog.open(ExcluirComponent, {
+      width: '350px',
+      height: '300px',
+      data: { id: id }
+    })
   }
 }
